@@ -1,0 +1,45 @@
+symm
+encryption
+openssl enc -aes-256-cbc -salt -pbkdf2 -in secret.txt -out secret.enc
+dec
+openssl enc -aes-256-cbc -d -pbkdf2 -in secret.enc -out decrypted.txt
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+gen priv
+openssl genpkey -algorithm RSA -out private.pem -pkeyopt rsa_keygen_bits:2048
+pub key
+openssl pkey -in private.pem -pubout -out public.pem
+
+
+enc
+openssl pkeyutl -encrypt -pubin -inkey public.pem -in message.txt -out encrypted.bin
+
+dec
+openssl pkeyutl -decrypt -inkey private.pem -in encrypted.bin -out decrypted.txt
